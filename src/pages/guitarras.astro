@@ -30,6 +30,46 @@ const guitarras = [
     categoriaTxt: "Acústica de Autor",
   },
 ];
+
+const modelosConfig = [
+  {
+    id: "V100",
+    nombre: "VOLTARA V100",
+    subtitulo: "Cuerpo Doble Corte · Configuración SSS y Trémolo",
+    precioBase: 890,
+  },
+  {
+    id: "V200",
+    nombre: "VOLTARA V200",
+    subtitulo: "Cuerpo Corte Único · Puente Clásico y Placa Cromada",
+    precioBase: 980,
+  },
+  {
+    id: "A200",
+    nombre: "VOLTARA A200",
+    subtitulo: "Caja Acústica Dreadnought · Tapa Resonante",
+    precioBase: 820,
+  },
+];
+
+const coloresCuerpo = [
+  { id: "rojo-voltara", nombre: "Rojo Voltara", hex: "#c81919", extra: 0 },
+  { id: "crema-vintage", nombre: "Crema Vintage", hex: "#ede0c9", extra: 30 },
+  { id: "ambar-quemado", nombre: "Ámbar Quemado", hex: "#c46b1e", extra: 45 },
+  { id: "negro-obsidiana", nombre: "Negro Obsidiana", hex: "#1c1816", extra: 0 },
+];
+
+const acabados = [
+  { id: "brillo-nitro", nombre: "Brillo Nitro", extra: 40 },
+  { id: "satinado-mate", nombre: "Satinado Mate", extra: 20 },
+  { id: "poro-abierto", nombre: "Poro Abierto", extra: 50 },
+];
+
+const golpeadores = [
+  { id: "negro-mate", nombre: "Negro Mate", hex: "#151210", extra: 0 },
+  { id: "crema-clasico", nombre: "Crema Clásico", hex: "#f3ead8", extra: 15 },
+  { id: "carey-oscuro", nombre: "Carey Oscuro", hex: "#5e2412", extra: 35 },
+];
 ---
 
 <Layout titulo="Guitarras VOLTARA | V100, V200 y A200">
@@ -44,9 +84,9 @@ const guitarras = [
 
         <!-- Filtros funcionales -->
         <div class="filtros-pildora">
-          <button class="btn-f activo" data-filtro="todos">TODAS</button>
-          <button class="btn-f" data-filtro="electrica">ELÉCTRICAS</button>
-          <button class="btn-f" data-filtro="acustica">ACÚSTICAS</button>
+          <button type="button" class="btn-f activo" data-filtro="todos">TODAS</button>
+          <button type="button" class="btn-f" data-filtro="electrica">ELÉCTRICAS</button>
+          <button type="button" class="btn-f" data-filtro="acustica">ACÚSTICAS</button>
         </div>
       </header>
 
@@ -75,6 +115,911 @@ const guitarras = [
           ))
         }
       </div>
+
+      <!-- Configurador Visual: Personaliza tu guitarra -->
+      <section
+        class="configurador-voltara"
+        id="personaliza-tu-guitarra"
+        aria-labelledby="tit-config"
+      >
+        <div class="config-encabezado">
+          <div>
+            <span class="pildora-tag">CONFIGURADOR VISUAL</span>
+            <h2 id="tit-config" class="config-titulo">Personaliza tu guitarra</h2>
+            <p class="config-bajada">
+              Combina modelo, color del cuerpo, acabado y golpeador para visualizar cada detalle de
+              tu instrumento en tiempo real.
+            </p>
+          </div>
+          <button type="button" id="btn-reset-config" class="btn-reset-config">
+            RESTABLECER DISEÑO
+          </button>
+        </div>
+
+        <div class="config-grid">
+          <!-- Visor de Guitarra de Cuerpo Entero -->
+          <div class="visor-guitarra" id="visor-guitarra" data-acabado="brillo-nitro">
+            <div class="visor-cabecera-badge">
+              <span class="visor-modelo-etiqueta" id="visor-modelo-tag">VOLTARA V100</span>
+              <span class="visor-acabado-etiqueta" id="visor-acabado-tag">Brillo Nitro</span>
+            </div>
+
+            <div class="escena-guitarra">
+              <svg
+                id="svg-guitarra"
+                class="svg-guitarra"
+                viewBox="0 0 360 760"
+                role="img"
+                aria-label="Vista previa detallada de la guitarra VOLTARA"
+              >
+                <defs>
+                  <!-- Luz ambiental de estudio -->
+                  <radialGradient id="halo-estudio" cx="50%" cy="62%" r="48%">
+                    <stop offset="0%" stop-color="#e61919" stop-opacity="0.2"></stop>
+                    <stop offset="65%" stop-color="#d9822b" stop-opacity="0.06"></stop>
+                    <stop offset="100%" stop-color="#0a0807" stop-opacity="0"></stop>
+                  </radialGradient>
+
+                  <!-- Volumen 3D del cuerpo -->
+                  <radialGradient id="volumen-3d" cx="44%" cy="40%" r="64%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"></stop>
+                    <stop offset="48%" stop-color="#ffffff" stop-opacity="0.02"></stop>
+                    <stop offset="82%" stop-color="#000000" stop-opacity="0.24"></stop>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.55"></stop>
+                  </radialGradient>
+
+                  <!-- Bisel de contorno realista -->
+                  <linearGradient id="bisel-borde" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"></stop>
+                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08"></stop>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.6"></stop>
+                  </linearGradient>
+
+                  <!-- Reflejo lacado Brillo Nitro -->
+                  <linearGradient id="lacado-nitro" x1="12%" y1="8%" x2="88%" y2="92%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.36"></stop>
+                    <stop offset="22%" stop-color="#ffffff" stop-opacity="0.12"></stop>
+                    <stop offset="38%" stop-color="#ffffff" stop-opacity="0"></stop>
+                    <stop offset="68%" stop-color="#ffffff" stop-opacity="0.16"></stop>
+                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.03"></stop>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+                  </linearGradient>
+
+                  <!-- Veta natural para acabado Poro Abierto -->
+                  <pattern id="veta-madera" width="18" height="36" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M3 0 C 1 12, 5 24, 3 36 M9 0 C 12 14, 7 22, 9 36 M15 0 C 13 10, 17 26, 15 36"
+                      stroke="#000000"
+                      stroke-opacity="0.22"
+                      stroke-width="1.1"
+                      fill="none"></path>
+                  </pattern>
+
+                  <!-- Textura carey para golpeador -->
+                  <pattern id="patron-carey" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <rect width="16" height="16" fill="#4f1c0d"></rect>
+                    <circle cx="4" cy="5" r="3.2" fill="#a84318" opacity="0.65"></circle>
+                    <circle cx="12" cy="11" r="3.8" fill="#8c3211" opacity="0.7"></circle>
+                    <circle cx="11" cy="3" r="2.2" fill="#d96b27" opacity="0.45"></circle>
+                    <circle cx="4" cy="13" r="2.4" fill="#240a04" opacity="0.75"></circle>
+                  </pattern>
+
+                  <!-- Madera de diapasón (palisandro oscuro con veta) -->
+                  <linearGradient id="grad-diapason" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#22130b"></stop>
+                    <stop offset="30%" stop-color="#3b2214"></stop>
+                    <stop offset="50%" stop-color="#472a19"></stop>
+                    <stop offset="70%" stop-color="#382013"></stop>
+                    <stop offset="100%" stop-color="#1e1009"></stop>
+                  </linearGradient>
+
+                  <!-- Madera arce tostado para clavijero -->
+                  <linearGradient id="grad-arce" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#cfa063"></stop>
+                    <stop offset="55%" stop-color="#b27e42"></stop>
+                    <stop offset="100%" stop-color="#875927"></stop>
+                  </linearGradient>
+
+                  <!-- Cromo realista -->
+                  <linearGradient id="cromo-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7d7873"></stop>
+                    <stop offset="28%" stop-color="#f2ede6"></stop>
+                    <stop offset="52%" stop-color="#9e9891"></stop>
+                    <stop offset="78%" stop-color="#ffffff"></stop>
+                    <stop offset="100%" stop-color="#69645f"></stop>
+                  </linearGradient>
+
+                  <!-- Latón para selletas Telecaster -->
+                  <linearGradient id="laton-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f0cf7b"></stop>
+                    <stop offset="50%" stop-color="#b88d35"></stop>
+                    <stop offset="100%" stop-color="#7a5818"></stop>
+                  </linearGradient>
+
+                  <!-- Interior boca acústica -->
+                  <radialGradient id="boca-interior" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#090604"></stop>
+                    <stop offset="75%" stop-color="#170f0a"></stop>
+                    <stop offset="100%" stop-color="#2b1b12"></stop>
+                  </radialGradient>
+
+                  <!-- Sombra proyectada del instrumento -->
+                  <filter id="sombra-guitarra-pro" x="-18%" y="-8%" width="136%" height="120%">
+                    <feDropShadow
+                      dx="0"
+                      dy="18"
+                      stdDeviation="14"
+                      flood-color="#000000"
+                      flood-opacity="0.82"></feDropShadow>
+                  </filter>
+
+                  <!-- 1. SILUETA REAL V100 (STRATOCASTER: cuerno superior largo y esbelto, inferior marcado, cintura estrecha, base ancha) -->
+                  <path
+                    id="silueta-v100"
+                    d="M 161 384
+                       C 145 384, 128 310, 111 310
+                       C 96 310, 88 348, 96 400
+                       C 103 442, 118 468, 108 498
+                       C 95 534, 62 562, 62 616
+                       C 62 674, 110 706, 180 706
+                       C 250 706, 298 674, 298 616
+                       C 298 562, 265 534, 252 498
+                       C 242 468, 254 446, 261 416
+                       C 267 386, 258 362, 245 362
+                       C 231 362, 216 408, 199 408
+                       Z"
+                  ></path>
+
+                  <!-- 2. SILUETA REAL V200 (TELECASTER: hombro superior alto redondeado, corte inferior profundo, cintura y base ancha) -->
+                  <path
+                    id="silueta-v200"
+                    d="M 161 384
+                       C 146 382, 134 362, 116 362
+                       C 92 362, 78 394, 82 444
+                       C 86 480, 106 496, 100 524
+                       C 92 558, 66 576, 66 624
+                       C 66 680, 110 706, 180 706
+                       C 250 706, 294 680, 294 624
+                       C 294 576, 268 558, 260 524
+                       C 254 496, 272 478, 278 442
+                       C 284 404, 274 374, 258 374
+                       C 242 374, 228 424, 199 424
+                       Z"
+                  ></path>
+
+                  <!-- 3. SILUETA REAL A200 (ACÚSTICA DREADNOUGHT: hombros amplios, cintura suave, caja grande) -->
+                  <path
+                    id="silueta-a200"
+                    d="M 163 366
+                       C 122 368, 92 396, 92 438
+                       C 92 470, 112 490, 112 510
+                       C 112 532, 66 558, 66 614
+                       C 66 674, 112 706, 180 706
+                       C 248 706, 294 674, 294 614
+                       C 294 558, 248 532, 248 510
+                       C 248 490, 268 470, 268 438
+                       C 268 396, 238 368, 197 366
+                       Z"
+                  ></path>
+
+                  <clipPath id="clip-v100">
+                    <use href="#silueta-v100"></use>
+                  </clipPath>
+                  <clipPath id="clip-v200">
+                    <use href="#silueta-v200"></use>
+                  </clipPath>
+                  <clipPath id="clip-a200">
+                    <use href="#silueta-a200"></use>
+                  </clipPath>
+                </defs>
+
+                <!-- Resplandor de fondo -->
+                <ellipse cx="180" cy="520" rx="165" ry="205" fill="url(#halo-estudio)"></ellipse>
+
+                <g filter="url(#sombra-guitarra-pro)">
+                  <!-- Botón de correa inferior -->
+                  <rect x="176" y="705" width="8" height="5" rx="1.5" fill="url(#cromo-metal)"
+                  ></rect>
+
+                  <!-- Pin de correa superior V100 (en la punta del cuerno Strat) -->
+                  <rect
+                    id="pin-correa-strat"
+                    x="104"
+                    y="304"
+                    width="7"
+                    height="6"
+                    rx="1.5"
+                    transform="rotate(-18 107 307)"
+                    fill="url(#cromo-metal)"></rect>
+
+                  <!-- Pin de correa superior V200 (en la cresta del hombro Tele) -->
+                  <rect
+                    id="pin-correa-tele"
+                    x="110"
+                    y="356"
+                    width="7"
+                    height="6"
+                    rx="1.5"
+                    transform="rotate(-10 113 359)"
+                    fill="url(#cromo-metal)"
+                    style="display: none;"></rect>
+
+                  <!-- CUERPO DEL INSTRUMENTO -->
+                  <g id="grupo-cuerpo-svg" clip-path="url(#clip-v100)">
+                    <use id="forma-cuerpo-color" href="#silueta-v100" fill="#c81919"></use>
+                    <!-- Rebaje de antebrazo (solo Strat V100) -->
+                    <ellipse
+                      id="rebaje-strat"
+                      cx="98"
+                      cy="570"
+                      rx="32"
+                      ry="62"
+                      transform="rotate(-22 98 570)"
+                      fill="#ffffff"
+                      opacity="0.09"></ellipse>
+                    <use href="#silueta-v100" fill="url(#volumen-3d)"></use>
+                    <use id="capa-acabado-brillo" href="#silueta-v100" fill="url(#lacado-nitro)"
+                    ></use>
+                    <use
+                      id="capa-acabado-poro"
+                      href="#silueta-v100"
+                      fill="url(#veta-madera)"
+                      opacity="0"></use>
+                  </g>
+
+                  <!-- Fileteado crema (Binding) exclusivo de la Acústica A200 -->
+                  <use
+                    id="binding-acustica"
+                    href="#silueta-a200"
+                    fill="none"
+                    stroke="#f3ead8"
+                    stroke-width="3.2"
+                    opacity="0.88"
+                    style="display: none;"></use>
+
+                  <!-- Contorno exterior biselado -->
+                  <use
+                    id="contorno-cuerpo"
+                    href="#silueta-v100"
+                    fill="none"
+                    stroke="url(#bisel-borde)"
+                    stroke-width="1.8"></use>
+
+                  <!-- =========================================================
+                       DETALLES EXCLUSIVOS V100 (STRATOCASTER)
+                       ========================================================= -->
+                  <g id="capa-v100">
+                    <!-- Golpeador Stratocaster auténctico -->
+                    <path
+                      id="golpeador-v100"
+                      d="M 159 412
+                         C 145 412, 134 396, 128 380
+                         C 122 396, 126 436, 130 468
+                         C 134 498, 114 532, 118 572
+                         C 122 608, 152 626, 192 630
+                         C 228 634, 258 656, 266 644
+                         C 274 632, 252 590, 244 554
+                         C 236 518, 232 480, 238 446
+                         C 244 414, 254 388, 246 378
+                         C 236 392, 220 416, 201 416
+                         Z"
+                      fill="#151210"
+                      stroke="rgba(255,255,255,0.3)"
+                      stroke-width="1.3"></path>
+
+                    <!-- Tornillos del golpeador Strat -->
+                    <g fill="#d9d2c7" opacity="0.88">
+                      <circle cx="131" cy="392" r="1.4"></circle>
+                      <circle cx="134" cy="452" r="1.4"></circle>
+                      <circle cx="123" cy="534" r="1.4"></circle>
+                      <circle cx="132" cy="596" r="1.4"></circle>
+                      <circle cx="188" cy="624" r="1.4"></circle>
+                      <circle cx="258" cy="638" r="1.4"></circle>
+                      <circle cx="242" cy="574" r="1.4"></circle>
+                      <circle cx="233" cy="482" r="1.4"></circle>
+                      <circle cx="244" cy="390" r="1.4"></circle>
+                    </g>
+
+                    <!-- Jack plate estilo barco en diagonal inferior derecha -->
+                    <g transform="translate(232, 654) rotate(34)">
+                      <ellipse cx="0" cy="0" rx="8.5" ry="20" fill="url(#cromo-metal)"></ellipse>
+                      <ellipse cx="0" cy="2" rx="4.5" ry="11" fill="#14110f"></ellipse>
+                    </g>
+
+                    <!-- 3 Pastillas Single-Coil con 6 polos metálicos -->
+                    <!-- Pastilla Mástil -->
+                    <g transform="translate(154, 442)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="52"
+                        height="13"
+                        rx="6.5"
+                        fill="#f5efe4"
+                        stroke="#2b2623"
+                        stroke-width="1"></rect>
+                      <g fill="#6b655e">
+                        <circle cx="8" cy="6.5" r="1.7"></circle>
+                        <circle cx="15.2" cy="6.5" r="1.7"></circle>
+                        <circle cx="22.4" cy="6.5" r="1.7"></circle>
+                        <circle cx="29.6" cy="6.5" r="1.7"></circle>
+                        <circle cx="36.8" cy="6.5" r="1.7"></circle>
+                        <circle cx="44" cy="6.5" r="1.7"></circle>
+                      </g>
+                    </g>
+
+                    <!-- Pastilla Central -->
+                    <g transform="translate(154, 486)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="52"
+                        height="13"
+                        rx="6.5"
+                        fill="#f5efe4"
+                        stroke="#2b2623"
+                        stroke-width="1"></rect>
+                      <g fill="#6b655e">
+                        <circle cx="8" cy="6.5" r="1.7"></circle>
+                        <circle cx="15.2" cy="6.5" r="1.7"></circle>
+                        <circle cx="22.4" cy="6.5" r="1.7"></circle>
+                        <circle cx="29.6" cy="6.5" r="1.7"></circle>
+                        <circle cx="36.8" cy="6.5" r="1.7"></circle>
+                        <circle cx="44" cy="6.5" r="1.7"></circle>
+                      </g>
+                    </g>
+
+                    <!-- Pastilla Puente Inclinada -->
+                    <g transform="translate(153, 532) rotate(-9 26 6.5)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="52"
+                        height="13"
+                        rx="6.5"
+                        fill="#f5efe4"
+                        stroke="#2b2623"
+                        stroke-width="1"></rect>
+                      <g fill="#6b655e">
+                        <circle cx="8" cy="6.5" r="1.7"></circle>
+                        <circle cx="15.2" cy="6.5" r="1.7"></circle>
+                        <circle cx="22.4" cy="6.5" r="1.7"></circle>
+                        <circle cx="29.6" cy="6.5" r="1.7"></circle>
+                        <circle cx="36.8" cy="6.5" r="1.7"></circle>
+                        <circle cx="44" cy="6.5" r="1.7"></circle>
+                      </g>
+                    </g>
+
+                    <!-- Puente Trémolo Sincronizado con 6 selletas -->
+                    <g transform="translate(148, 562)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="64"
+                        height="25"
+                        rx="2.5"
+                        fill="url(#cromo-metal)"
+                        stroke="#24201d"
+                        stroke-width="1"></rect>
+                      <g fill="#ded8cf" stroke="#3a3430" stroke-width="0.7">
+                        <rect x="4" y="3" width="8.5" height="15" rx="1"></rect>
+                        <rect x="13.5" y="3" width="8.5" height="15" rx="1"></rect>
+                        <rect x="23" y="3" width="8.5" height="15" rx="1"></rect>
+                        <rect x="32.5" y="3" width="8.5" height="15" rx="1"></rect>
+                        <rect x="42" y="3" width="8.5" height="15" rx="1"></rect>
+                        <rect x="51.5" y="3" width="8.5" height="15" rx="1"></rect>
+                      </g>
+                      <!-- Palanca de trémolo apuntando hacia arriba como Strat real -->
+                      <path
+                        d="M 59 18 L 71 -38"
+                        stroke="url(#cromo-metal)"
+                        stroke-width="2.4"
+                        stroke-linecap="round"></path>
+                      <rect
+                        x="68"
+                        y="-49"
+                        width="5"
+                        height="15"
+                        rx="2.5"
+                        transform="rotate(11 70 -41)"
+                        fill="#f5efe4"></rect>
+                    </g>
+
+                    <!-- Selector de 5 posiciones y 3 perillas Strat -->
+                    <g>
+                      <line x1="234" y1="578" x2="241" y2="606" stroke="#1f1b18" stroke-width="2.2"
+                      ></line>
+                      <rect
+                        x="231"
+                        y="573"
+                        width="6"
+                        height="9"
+                        rx="2"
+                        transform="rotate(-14 234 577)"
+                        fill="#f5efe4"></rect>
+
+                      <!-- Perilla Volumen -->
+                      <circle
+                        cx="224"
+                        cy="568"
+                        r="8.5"
+                        fill="#f5efe4"
+                        stroke="#3b3530"
+                        stroke-width="1.2"></circle>
+                      <circle
+                        cx="224"
+                        cy="568"
+                        r="5.5"
+                        fill="none"
+                        stroke="#9e968d"
+                        stroke-width="0.8"></circle>
+
+                      <!-- Perilla Tono 1 -->
+                      <circle
+                        cx="236"
+                        cy="598"
+                        r="8.5"
+                        fill="#f5efe4"
+                        stroke="#3b3530"
+                        stroke-width="1.2"></circle>
+                      <circle
+                        cx="236"
+                        cy="598"
+                        r="5.5"
+                        fill="none"
+                        stroke="#9e968d"
+                        stroke-width="0.8"></circle>
+
+                      <!-- Perilla Tono 2 -->
+                      <circle
+                        cx="248"
+                        cy="626"
+                        r="8.5"
+                        fill="#f5efe4"
+                        stroke="#3b3530"
+                        stroke-width="1.2"></circle>
+                      <circle
+                        cx="248"
+                        cy="626"
+                        r="5.5"
+                        fill="none"
+                        stroke="#9e968d"
+                        stroke-width="0.8"></circle>
+                    </g>
+                  </g>
+
+                  <!-- =========================================================
+                       DETALLES EXCLUSIVOS V200 (TELECASTER)
+                       ========================================================= -->
+                  <g id="capa-v200" style="display: none;">
+                    <!-- Golpeador Telecaster amplio con base horizontal sobre el puente -->
+                    <path
+                      id="golpeador-v200"
+                      d="M 159 412
+                         C 146 412, 134 398, 124 398
+                         C 108 398, 98 424, 102 464
+                         C 106 502, 114 532, 114 552
+                         L 222 552
+                         L 222 504
+                         L 262 448
+                         C 268 424, 262 396, 250 396
+                         C 238 396, 224 432, 201 432
+                         Z"
+                      fill="#151210"
+                      stroke="rgba(255,255,255,0.3)"
+                      stroke-width="1.3"></path>
+
+                    <!-- Tornillos golpeador Tele -->
+                    <g fill="#d9d2c7" opacity="0.88">
+                      <circle cx="122" cy="406" r="1.4"></circle>
+                      <circle cx="107" cy="466" r="1.4"></circle>
+                      <circle cx="121" cy="544" r="1.4"></circle>
+                      <circle cx="215" cy="544" r="1.4"></circle>
+                      <circle cx="255" cy="410" r="1.4"></circle>
+                    </g>
+
+                    <!-- Pastilla de Mástil Telecaster con cubierta cromada -->
+                    <g transform="translate(157, 444)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="46"
+                        height="13"
+                        rx="6.5"
+                        fill="url(#cromo-metal)"
+                        stroke="#26221f"
+                        stroke-width="1"></rect>
+                    </g>
+
+                    <!-- Puente Cenicero Telecaster + Pastilla Inclinada + 3 Selletas de Latón -->
+                    <g transform="translate(145, 548)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="70"
+                        height="68"
+                        rx="4"
+                        fill="url(#cromo-metal)"
+                        stroke="#26221f"
+                        stroke-width="1.2"></rect>
+                      <!-- Pastilla puente inclinada -->
+                      <g transform="translate(9, 10) rotate(-10 26 7)">
+                        <rect x="0" y="0" width="52" height="15" rx="4.5" fill="#181513"></rect>
+                        <g fill="#9e978e">
+                          <circle cx="7.5" cy="7.5" r="1.8"></circle>
+                          <circle cx="14.9" cy="7.5" r="1.8"></circle>
+                          <circle cx="22.3" cy="7.5" r="1.8"></circle>
+                          <circle cx="29.7" cy="7.5" r="1.8"></circle>
+                          <circle cx="37.1" cy="7.5" r="1.8"></circle>
+                          <circle cx="44.5" cy="7.5" r="1.8"></circle>
+                        </g>
+                      </g>
+                      <!-- 3 Selletas cilíndricas de latón -->
+                      <rect x="9" y="38" width="15.5" height="9" rx="2" fill="url(#laton-metal)"
+                      ></rect>
+                      <rect x="27.2" y="38" width="15.5" height="9" rx="2" fill="url(#laton-metal)"
+                      ></rect>
+                      <rect x="45.5" y="38" width="15.5" height="9" rx="2" fill="url(#laton-metal)"
+                      ></rect>
+                    </g>
+
+                    <!-- Placa de Control Cromada Telecaster -->
+                    <g transform="translate(226, 544)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="24"
+                        height="112"
+                        rx="12"
+                        fill="url(#cromo-metal)"
+                        stroke="#26221f"
+                        stroke-width="1.1"></rect>
+                      <!-- Selector de 3 vías con punta negra -->
+                      <rect x="9.5" y="16" width="5" height="14" rx="2.5" fill="#151210"></rect>
+                      <!-- 2 Perillas moleteadas cromadas -->
+                      <circle
+                        cx="12"
+                        cy="54"
+                        r="8.5"
+                        fill="url(#cromo-metal)"
+                        stroke="#26221f"
+                        stroke-width="1.1"></circle>
+                      <circle
+                        cx="12"
+                        cy="90"
+                        r="8.5"
+                        fill="url(#cromo-metal)"
+                        stroke="#26221f"
+                        stroke-width="1.1"></circle>
+                    </g>
+                  </g>
+
+                  <!-- =========================================================
+                       DETALLES EXCLUSIVOS A200 (ACÚSTICA DREADNOUGHT)
+                       ========================================================= -->
+                  <g id="capa-a200" style="display: none;">
+                    <!-- Boca de resonancia con roseta ornamental -->
+                    <circle cx="180" cy="462" r="46" fill="url(#boca-interior)"></circle>
+                    <circle cx="180" cy="462" r="46" fill="none" stroke="#2a190e" stroke-width="2.5"
+                    ></circle>
+                    <circle
+                      cx="180"
+                      cy="462"
+                      r="51"
+                      fill="none"
+                      stroke="#f3ead8"
+                      stroke-width="1.5"
+                      stroke-dasharray="4 2"></circle>
+                    <circle cx="180" cy="462" r="55" fill="none" stroke="#d9822b" stroke-width="1.4"
+                    ></circle>
+
+                    <!-- Golpeador acústico tipo gota -->
+                    <path
+                      id="golpeador-a200"
+                      d="M 222 456
+                         C 242 456, 256 482, 252 518
+                         C 248 552, 226 574, 208 564
+                         C 196 556, 208 528, 215 504
+                         C 220 486, 216 466, 222 456
+                         Z"
+                      fill="#151210"
+                      stroke="rgba(255,255,255,0.22)"
+                      stroke-width="1.1"></path>
+
+                    <!-- Puente acústico de palisandro + selleta marfil + 6 pines -->
+                    <g transform="translate(136, 566)">
+                      <path
+                        d="M 6 6
+                           C 22 0, 66 0, 82 6
+                           L 88 22
+                           C 64 26, 24 26, 0 22
+                           Z"
+                        fill="#26140b"
+                        stroke="rgba(255,255,255,0.18)"
+                        stroke-width="1"></path>
+                      <!-- Selleta compensada -->
+                      <rect
+                        x="18"
+                        y="6"
+                        width="52"
+                        height="4"
+                        rx="1.5"
+                        transform="rotate(-2 44 8)"
+                        fill="#f5efe4"></rect>
+                      <!-- 6 Pines del puente -->
+                      <g fill="#f5efe4" stroke="#1c0f08" stroke-width="0.7">
+                        <circle cx="22" cy="16" r="2.3"></circle>
+                        <circle cx="30.8" cy="16" r="2.3"></circle>
+                        <circle cx="39.6" cy="16" r="2.3"></circle>
+                        <circle cx="48.4" cy="16" r="2.3"></circle>
+                        <circle cx="57.2" cy="16" r="2.3"></circle>
+                        <circle cx="66" cy="16" r="2.3"></circle>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- =========================================================
+                       CLAVIJEROS (ELÉCTRICO 6 EN LÍNEA vs ACÚSTICO 3+3)
+                       ========================================================= -->
+                  <!-- Clavijero Eléctrico 6 en línea -->
+                  <g id="clavijero-electrico">
+                    <path
+                      d="M 164 118
+                         L 156 46
+                         C 155 26, 168 16, 184 16
+                         C 199 16, 208 28, 204 46
+                         C 201 60, 194 74, 195 94
+                         L 196 118
+                         Z"
+                      fill="url(#grad-arce)"
+                      stroke="#5e3c19"
+                      stroke-width="1.3"></path>
+                    <!-- 6 Clavijas en línea izquierda -->
+                    <g fill="url(#cromo-metal)" stroke="#2e2925" stroke-width="0.7">
+                      <rect x="145" y="35" width="11" height="6" rx="2"></rect>
+                      <rect x="146" y="49" width="11" height="6" rx="2"></rect>
+                      <rect x="148" y="63" width="11" height="6" rx="2"></rect>
+                      <rect x="150" y="77" width="11" height="6" rx="2"></rect>
+                      <rect x="152" y="91" width="11" height="6" rx="2"></rect>
+                      <rect x="153" y="105" width="11" height="6" rx="2"></rect>
+                    </g>
+                    <!-- Postes de afinación frontales -->
+                    <g fill="url(#cromo-metal)" stroke="#38322d" stroke-width="0.6">
+                      <circle cx="163" cy="38" r="2.6"></circle>
+                      <circle cx="164" cy="52" r="2.6"></circle>
+                      <circle cx="166" cy="66" r="2.6"></circle>
+                      <circle cx="168" cy="80" r="2.6"></circle>
+                      <circle cx="170" cy="94" r="2.6"></circle>
+                      <circle cx="171" cy="108" r="2.6"></circle>
+                    </g>
+                    <!-- Guías de cuerdas (String trees) -->
+                    <circle cx="184" cy="64" r="2.2" fill="url(#cromo-metal)"></circle>
+                    <circle cx="187" cy="90" r="2.2" fill="url(#cromo-metal)"></circle>
+                    <text
+                      x="183"
+                      y="33"
+                      text-anchor="middle"
+                      fill="#1c1208"
+                      font-size="7.5"
+                      font-weight="900"
+                      letter-spacing="1.2">VOLTARA</text
+                    >
+                  </g>
+
+                  <!-- Clavijero Acústico 3+3 -->
+                  <g id="clavijero-acustico" style="display: none;">
+                    <path
+                      d="M 163 118
+                         L 155 34
+                         C 155 24, 165 20, 180 20
+                         C 195 20, 205 24, 205 34
+                         L 197 118
+                         Z"
+                      fill="#2b180d"
+                      stroke="rgba(255,255,255,0.22)"
+                      stroke-width="1.2"></path>
+                    <!-- 3 clavijas izquierda + 3 derecha -->
+                    <g fill="url(#cromo-metal)" stroke="#241e1b" stroke-width="0.7">
+                      <rect x="145" y="42" width="11" height="7" rx="2"></rect>
+                      <rect x="147" y="68" width="11" height="7" rx="2"></rect>
+                      <rect x="149" y="94" width="11" height="7" rx="2"></rect>
+                      <rect x="204" y="42" width="11" height="7" rx="2"></rect>
+                      <rect x="202" y="68" width="11" height="7" rx="2"></rect>
+                      <rect x="200" y="94" width="11" height="7" rx="2"></rect>
+                    </g>
+                    <text
+                      x="180"
+                      y="34"
+                      text-anchor="middle"
+                      fill="#f3ead8"
+                      font-size="7.5"
+                      font-weight="800"
+                      letter-spacing="1.4">VOLTARA</text
+                    >
+                  </g>
+
+                  <!-- Cejuela (Nut) -->
+                  <rect x="163" y="117" width="34" height="4.5" rx="1" fill="#f5efe4"></rect>
+
+                  <!-- =========================================================
+                       MÁSTIL Y DIAPASÓN (22 TRASTES REALES)
+                       ========================================================= -->
+                  <polygon
+                    points="163,121.5 197,121.5 202,426 158,426"
+                    fill="url(#grad-diapason)"
+                    stroke="rgba(255,255,255,0.18)"
+                    stroke-width="1"></polygon>
+
+                  <!-- Trastes metálicos con espaciado progresivo -->
+                  <g stroke="#cfc8be" stroke-width="1.15" opacity="0.82">
+                    <line x1="163" y1="140" x2="197" y2="140"></line>
+                    <line x1="163" y1="158" x2="197" y2="158"></line>
+                    <line x1="162" y1="175" x2="198" y2="175"></line>
+                    <line x1="162" y1="191" x2="198" y2="191"></line>
+                    <line x1="162" y1="207" x2="198" y2="207"></line>
+                    <line x1="161" y1="222" x2="199" y2="222"></line>
+                    <line x1="161" y1="236" x2="199" y2="236"></line>
+                    <line x1="161" y1="250" x2="199" y2="250"></line>
+                    <line x1="161" y1="263" x2="199" y2="263"></line>
+                    <line x1="160" y1="276" x2="200" y2="276"></line>
+                    <line x1="160" y1="288" x2="200" y2="288"></line>
+                    <line x1="160" y1="300" x2="200" y2="300"></line>
+                    <line x1="160" y1="311" x2="200" y2="311"></line>
+                    <line x1="159" y1="322" x2="201" y2="322"></line>
+                    <line x1="159" y1="332" x2="201" y2="332"></line>
+                    <line x1="159" y1="342" x2="201" y2="342"></line>
+                    <line x1="159" y1="351" x2="201" y2="351"></line>
+                    <line x1="159" y1="360" x2="201" y2="360"></line>
+                    <line x1="158" y1="369" x2="202" y2="369"></line>
+                    <line x1="158" y1="377" x2="202" y2="377"></line>
+                    <line x1="158" y1="385" x2="202" y2="385"></line>
+                    <line x1="158" y1="393" x2="202" y2="393"></line>
+                  </g>
+
+                  <!-- Incrustaciones nácar (trastes 3, 5, 7, 9, doble en 12, 15, 17, 19) -->
+                  <g fill="#f5efe4" opacity="0.88">
+                    <circle cx="180" cy="166.5" r="2.7"></circle>
+                    <circle cx="180" cy="199" r="2.7"></circle>
+                    <circle cx="180" cy="229" r="2.7"></circle>
+                    <circle cx="180" cy="256.5" r="2.7"></circle>
+                    <circle cx="173" cy="294" r="2.5"></circle>
+                    <circle cx="187" cy="294" r="2.5"></circle>
+                    <circle cx="180" cy="327" r="2.5"></circle>
+                    <circle cx="180" cy="346.5" r="2.5"></circle>
+                    <circle cx="180" cy="364.5" r="2.5"></circle>
+                  </g>
+
+                  <!-- =========================================================
+                       6 CUERDAS CONTINUAS DE CEJUELA A PUENTE
+                       ========================================================= -->
+                  <g id="cuerdas-guitarra" stroke="#ebe5dc" opacity="0.82">
+                    <line x1="167" y1="119" x2="164" y2="572" stroke-width="1.35"></line>
+                    <line x1="172" y1="119" x2="170.5" y2="572" stroke-width="1.2"></line>
+                    <line x1="177.5" y1="119" x2="177" y2="572" stroke-width="1.05"></line>
+                    <line x1="182.5" y1="119" x2="183" y2="572" stroke-width="0.9"></line>
+                    <line x1="188" y1="119" x2="189.5" y2="572" stroke-width="0.78"></line>
+                    <line x1="193" y1="119" x2="196" y2="572" stroke-width="0.65"></line>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <p class="visor-nota-visual" id="visor-nota-visual">
+              Cuerpo Doble Corte · Configuración SSS y Trémolo · Acabado Brillo Nitro
+            </p>
+          </div>
+
+          <!-- Controles y resumen referencial -->
+          <div class="panel-controles">
+            <div class="grupo-control">
+              <span class="etiqueta-grupo">1. MODELO DE GUITARRA</span>
+              <div class="opciones-wrap" id="grupo-modelo">
+                {
+                  modelosConfig.map((m, idx) => (
+                    <button
+                      type="button"
+                      class={`opcion-pill ${idx === 0 ? "activa" : ""}`}
+                      data-modelo={m.id}
+                      data-nombre={m.nombre}
+                      data-subtitulo={m.subtitulo}
+                      data-precio={m.precioBase}
+                    >
+                      {m.nombre}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="grupo-control">
+              <span class="etiqueta-grupo">2. COLOR DEL CUERPO</span>
+              <div class="opciones-wrap" id="grupo-color">
+                {
+                  coloresCuerpo.map((c, idx) => (
+                    <button
+                      type="button"
+                      class={`opcion-color ${idx === 0 ? "activa" : ""}`}
+                      data-color-nombre={c.nombre}
+                      data-color-hex={c.hex}
+                      data-precio={c.extra}
+                    >
+                      <span class="muestra-color" style={`background-color: ${c.hex};`} />
+                      <span>{c.nombre}</span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="grupo-control">
+              <span class="etiqueta-grupo">3. ACABADO</span>
+              <div class="opciones-wrap" id="grupo-acabado">
+                {
+                  acabados.map((a, idx) => (
+                    <button
+                      type="button"
+                      class={`opcion-pill ${idx === 0 ? "activa" : ""}`}
+                      data-acabado-id={a.id}
+                      data-acabado-nombre={a.nombre}
+                      data-precio={a.extra}
+                    >
+                      {a.nombre}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="grupo-control">
+              <span class="etiqueta-grupo">4. GOLPEADOR</span>
+              <div class="opciones-wrap" id="grupo-golpeador">
+                {
+                  golpeadores.map((gp, idx) => (
+                    <button
+                      type="button"
+                      class={`opcion-color ${idx === 0 ? "activa" : ""}`}
+                      data-golpeador-id={gp.id}
+                      data-golpeador-nombre={gp.nombre}
+                      data-golpeador-hex={gp.hex}
+                      data-precio={gp.extra}
+                    >
+                      <span class="muestra-color" style={`background-color: ${gp.hex};`} />
+                      <span>{gp.nombre}</span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Resumen y precio referencial ficticio -->
+            <div class="resumen-config">
+              <div class="resumen-cabecera">
+                <span class="resumen-etiqueta">RESUMEN DE TU CONFIGURACIÓN</span>
+                <div class="precio-referencial">
+                  <span class="precio-etiqueta-mini">PRECIO REFERENCIAL</span>
+                  <strong id="precio-ficticio" class="precio-valor">$930 USD</strong>
+                </div>
+              </div>
+
+              <ul class="resumen-lista">
+                <li><strong>Modelo:</strong> <span id="res-modelo">VOLTARA V100</span></li>
+                <li><strong>Color del cuerpo:</strong> <span id="res-color">Rojo Voltara</span></li>
+                <li><strong>Acabado:</strong> <span id="res-acabado">Brillo Nitro</span></li>
+                <li><strong>Golpeador:</strong> <span id="res-golpeador">Negro Mate</span></li>
+              </ul>
+
+              <p class="aviso-referencial">
+                Valor referencial demostrativo para exploración visual en VOLTARA.
+              </p>
+
+              <a href="/soporte" class="btn-pildora-card">
+                <span>CONSULTAR ESTA CONFIGURACIÓN EN SOPORTE</span>
+                <span class="flecha">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 </Layout>
@@ -121,6 +1066,7 @@ const guitarras = [
     display: flex;
     justify-content: center;
     gap: 0.75rem;
+    flex-wrap: wrap;
   }
   .btn-f {
     padding: 0.7rem 1.4rem;
@@ -132,6 +1078,7 @@ const guitarras = [
     font-weight: 800;
     letter-spacing: 0.08em;
     transition: all 0.2s ease;
+    cursor: pointer;
   }
   .btn-f.activo,
   .btn-f:hover {
@@ -225,14 +1172,276 @@ const guitarras = [
     font-weight: 800;
     letter-spacing: 0.08em;
     transition: background-color 0.2s ease;
+    text-decoration: none;
   }
   .btn-pildora-card:hover {
     background-color: var(--c-rojo-oscuro);
   }
 
+  /* Configurador Personaliza tu guitarra */
+  .configurador-voltara {
+    margin-top: 5rem;
+    background-color: var(--c-superficie);
+    border: 1px solid var(--c-borde);
+    border-radius: var(--radio-curvo);
+    padding: 2.5rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+  .config-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--c-borde);
+  }
+  .config-titulo {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--c-crema);
+    margin: 0.25rem 0 0.5rem 0;
+  }
+  .config-bajada {
+    font-size: 0.95rem;
+    color: var(--c-texto-suave);
+    line-height: 1.6;
+    max-width: 640px;
+  }
+  .btn-reset-config {
+    padding: 0.7rem 1.3rem;
+    border-radius: var(--radio-pildora);
+    background-color: var(--c-fondo);
+    border: 1px solid var(--c-borde);
+    color: var(--c-crema);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  .btn-reset-config:hover {
+    border-color: var(--c-rojo);
+    color: var(--c-rojo);
+  }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 2.25rem;
+    align-items: stretch;
+  }
+
+  .visor-guitarra {
+    background: radial-gradient(circle at 50% 56%, #1b1410 0%, var(--c-fondo) 80%);
+    border: 1px solid var(--c-borde);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 580px;
+  }
+  .visor-cabecera-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .visor-modelo-etiqueta {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--c-crema);
+    letter-spacing: 0.08em;
+  }
+  .visor-acabado-etiqueta {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--c-ambar);
+    letter-spacing: 0.06em;
+  }
+
+  .escena-guitarra {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0;
+    min-height: 490px;
+  }
+  .svg-guitarra {
+    width: 100%;
+    max-width: 320px;
+    height: 100%;
+    max-height: 540px;
+    display: block;
+    overflow: visible;
+    transition: transform 0.35s ease;
+  }
+  .visor-guitarra:hover .svg-guitarra {
+    transform: translateY(-4px) scale(1.015);
+  }
+  .visor-nota-visual {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--c-texto-suave);
+  }
+
+  .panel-controles {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.35rem;
+    min-width: 0;
+  }
+  .grupo-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .etiqueta-grupo {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--c-ambar);
+    letter-spacing: 0.08em;
+  }
+  .opciones-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .opcion-pill,
+  .opcion-color {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.05rem;
+    border-radius: var(--radio-pildora);
+    background-color: var(--c-fondo);
+    border: 1px solid var(--c-borde);
+    color: var(--c-crema);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .opcion-pill:hover,
+  .opcion-color:hover,
+  .opcion-pill.activa,
+  .opcion-color.activa {
+    border-color: var(--c-rojo);
+    background-color: var(--c-rojo);
+    color: #ffffff;
+  }
+  .muestra-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+  }
+
+  .resumen-config {
+    background-color: var(--c-fondo);
+    border: 1px solid var(--c-borde);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 0.35rem;
+  }
+  .resumen-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--c-borde);
+  }
+  .resumen-etiqueta {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--c-texto-suave);
+    letter-spacing: 0.08em;
+  }
+  .precio-referencial {
+    text-align: right;
+  }
+  .precio-etiqueta-mini {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--c-ambar);
+    letter-spacing: 0.08em;
+  }
+  .precio-valor {
+    font-size: 1.45rem;
+    color: var(--c-crema);
+  }
+  .resumen-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--c-texto-suave);
+  }
+  .resumen-lista strong {
+    color: var(--c-crema);
+  }
+  .aviso-referencial {
+    font-size: 0.76rem;
+    color: var(--c-texto-suave);
+    margin-bottom: 1.15rem;
+  }
+
   @media (max-width: 900px) {
     .grid-guitarras {
       grid-template-columns: 1fr;
+    }
+    .config-grid {
+      grid-template-columns: 1fr;
+    }
+    .config-encabezado {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .btn-reset-config {
+      width: 100%;
+    }
+    .visor-guitarra {
+      min-height: 460px;
+    }
+    .escena-guitarra {
+      min-height: 390px;
+    }
+    .svg-guitarra {
+      max-height: 420px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .configurador-voltara {
+      padding: 1.5rem 1.1rem;
+      margin-top: 3.5rem;
+    }
+    .resumen-lista {
+      grid-template-columns: 1fr;
+    }
+    .precio-referencial {
+      text-align: left;
+    }
+    .opciones-wrap {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .opcion-pill,
+    .opcion-color {
+      justify-content: flex-start;
+      width: 100%;
     }
   }
 </style>
@@ -257,4 +1466,194 @@ const guitarras = [
       });
     });
   });
+
+  // Configurador visual detallado "Personaliza tu guitarra"
+  const grupoCuerpoSvg = document.getElementById("grupo-cuerpo-svg");
+  const formaCuerpoColor = document.getElementById("forma-cuerpo-color");
+  const contornoCuerpo = document.getElementById("contorno-cuerpo");
+  const capaAcabadoBrillo = document.getElementById("capa-acabado-brillo");
+  const capaAcabadoPoro = document.getElementById("capa-acabado-poro");
+  const rebajeStrat = document.getElementById("rebaje-strat");
+  const bindingAcustica = document.getElementById("binding-acustica");
+  const pinCorreaStrat = document.getElementById("pin-correa-strat");
+  const pinCorreaTele = document.getElementById("pin-correa-tele");
+
+  const capaV100 = document.getElementById("capa-v100");
+  const capaV200 = document.getElementById("capa-v200");
+  const capaA200 = document.getElementById("capa-a200");
+
+  const golpeadorV100 = document.getElementById("golpeador-v100");
+  const golpeadorV200 = document.getElementById("golpeador-v200");
+  const golpeadorA200 = document.getElementById("golpeador-a200");
+
+  const clavijeroElectrico = document.getElementById("clavijero-electrico");
+  const clavijeroAcustico = document.getElementById("clavijero-acustico");
+  const cuerdasGuitarra = document.getElementById("cuerdas-guitarra");
+
+  const visorModeloTag = document.getElementById("visor-modelo-tag");
+  const visorAcabadoTag = document.getElementById("visor-acabado-tag");
+  const visorNotaVisual = document.getElementById("visor-nota-visual");
+
+  const resModelo = document.getElementById("res-modelo");
+  const resColor = document.getElementById("res-color");
+  const resAcabado = document.getElementById("res-acabado");
+  const resGolpeador = document.getElementById("res-golpeador");
+  const precioFicticio = document.getElementById("precio-ficticio");
+  const btnReset = document.getElementById("btn-reset-config");
+
+  const btnsModelo = document.querySelectorAll("#grupo-modelo .opcion-pill");
+  const btnsColor = document.querySelectorAll("#grupo-color .opcion-color");
+  const btnsAcabado = document.querySelectorAll("#grupo-acabado .opcion-pill");
+  const btnsGolpeador = document.querySelectorAll("#grupo-golpeador .opcion-color");
+
+  function seleccionarUnico(lista: NodeListOf<Element>, elegido: Element) {
+    lista.forEach((el) => el.classList.remove("activa"));
+    elegido.classList.add("activa");
+  }
+
+  function actualizarConfigurador() {
+    const modActivo = document.querySelector("#grupo-modelo .opcion-pill.activa");
+    const colActivo = document.querySelector("#grupo-color .opcion-color.activa");
+    const acaActivo = document.querySelector("#grupo-acabado .opcion-pill.activa");
+    const golActivo = document.querySelector("#grupo-golpeador .opcion-color.activa");
+
+    if (!modActivo || !colActivo || !acaActivo || !golActivo) return;
+
+    const modeloId = (modActivo.getAttribute("data-modelo") || "V100").toLowerCase();
+    const modeloNombre = modActivo.getAttribute("data-nombre") || "VOLTARA V100";
+    const subtituloModelo = modActivo.getAttribute("data-subtitulo") || "";
+    const precioModelo = Number(modActivo.getAttribute("data-precio") || 890);
+
+    const colorNombre = colActivo.getAttribute("data-color-nombre") || "Rojo Voltara";
+    const colorHex = colActivo.getAttribute("data-color-hex") || "#c81919";
+    const precioColor = Number(colActivo.getAttribute("data-precio") || 0);
+
+    const acabadoId = acaActivo.getAttribute("data-acabado-id") || "brillo-nitro";
+    const acabadoNombre = acaActivo.getAttribute("data-acabado-nombre") || "Brillo Nitro";
+    const precioAcabado = Number(acaActivo.getAttribute("data-precio") || 0);
+
+    const golpeadorId = golActivo.getAttribute("data-golpeador-id") || "negro-mate";
+    const golpeadorNombre = golActivo.getAttribute("data-golpeador-nombre") || "Negro Mate";
+    const golpeadorHex = golActivo.getAttribute("data-golpeador-hex") || "#151210";
+    const precioGolpeador = Number(golActivo.getAttribute("data-precio") || 0);
+
+    // Silueta y clipPath por modelo
+    const siluetaHref = `#silueta-${modeloId}`;
+    if (grupoCuerpoSvg) {
+      grupoCuerpoSvg.setAttribute("clip-path", `url(#clip-${modeloId})`);
+      grupoCuerpoSvg.querySelectorAll("use").forEach((u) => u.setAttribute("href", siluetaHref));
+    }
+    if (contornoCuerpo) {
+      contornoCuerpo.setAttribute("href", siluetaHref);
+    }
+    if (formaCuerpoColor) {
+      formaCuerpoColor.setAttribute("fill", colorHex);
+    }
+
+    // Elementos específicos de cada modelo
+    if (rebajeStrat) {
+      rebajeStrat.style.display = modeloId === "v100" ? "block" : "none";
+    }
+    if (bindingAcustica) {
+      bindingAcustica.style.display = modeloId === "a200" ? "block" : "none";
+    }
+    if (pinCorreaStrat) {
+      pinCorreaStrat.style.display = modeloId === "v100" ? "block" : "none";
+    }
+    if (pinCorreaTele) {
+      pinCorreaTele.style.display = modeloId === "v200" ? "block" : "none";
+    }
+
+    if (capaV100) capaV100.style.display = modeloId === "v100" ? "block" : "none";
+    if (capaV200) capaV200.style.display = modeloId === "v200" ? "block" : "none";
+    if (capaA200) capaA200.style.display = modeloId === "a200" ? "block" : "none";
+
+    if (clavijeroElectrico) {
+      clavijeroElectrico.style.display = modeloId === "a200" ? "none" : "block";
+    }
+    if (clavijeroAcustico) {
+      clavijeroAcustico.style.display = modeloId === "a200" ? "block" : "none";
+    }
+
+    // Color de cuerdas (bronce fosforado en acústica, acero niquelado en eléctricas)
+    if (cuerdasGuitarra) {
+      cuerdasGuitarra.setAttribute("stroke", modeloId === "a200" ? "#e3b778" : "#ebe5dc");
+    }
+
+    // Golpeador (incluye patrón carey realista)
+    const fillGolpeador = golpeadorId === "carey-oscuro" ? "url(#patron-carey)" : golpeadorHex;
+    if (golpeadorV100) golpeadorV100.setAttribute("fill", fillGolpeador);
+    if (golpeadorV200) golpeadorV200.setAttribute("fill", fillGolpeador);
+    if (golpeadorA200) golpeadorA200.setAttribute("fill", fillGolpeador);
+
+    // Acabado superficial (Brillo Nitro, Satinado Mate, Poro Abierto)
+    if (capaAcabadoBrillo && capaAcabadoPoro) {
+      if (acabadoId === "brillo-nitro") {
+        capaAcabadoBrillo.setAttribute("opacity", "1");
+        capaAcabadoPoro.setAttribute("opacity", "0");
+      } else if (acabadoId === "satinado-mate") {
+        capaAcabadoBrillo.setAttribute("opacity", "0.22");
+        capaAcabadoPoro.setAttribute("opacity", "0");
+      } else {
+        capaAcabadoBrillo.setAttribute("opacity", "0.1");
+        capaAcabadoPoro.setAttribute("opacity", "1");
+      }
+    }
+
+    if (visorModeloTag) visorModeloTag.textContent = modeloNombre;
+    if (visorAcabadoTag) visorAcabadoTag.textContent = acabadoNombre;
+    if (visorNotaVisual) {
+      visorNotaVisual.textContent = `${subtituloModelo} · Acabado ${acabadoNombre}`;
+    }
+
+    if (resModelo) resModelo.textContent = modeloNombre;
+    if (resColor) resColor.textContent = colorNombre;
+    if (resAcabado) resAcabado.textContent = acabadoNombre;
+    if (resGolpeador) resGolpeador.textContent = golpeadorNombre;
+
+    const total = precioModelo + precioColor + precioAcabado + precioGolpeador;
+    if (precioFicticio) {
+      precioFicticio.textContent = `$${total} USD`;
+    }
+  }
+
+  btnsModelo.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      seleccionarUnico(btnsModelo, btn);
+      actualizarConfigurador();
+    }),
+  );
+
+  btnsColor.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      seleccionarUnico(btnsColor, btn);
+      actualizarConfigurador();
+    }),
+  );
+
+  btnsAcabado.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      seleccionarUnico(btnsAcabado, btn);
+      actualizarConfigurador();
+    }),
+  );
+
+  btnsGolpeador.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      seleccionarUnico(btnsGolpeador, btn);
+      actualizarConfigurador();
+    }),
+  );
+
+  if (btnReset) {
+    btnReset.addEventListener("click", () => {
+      if (btnsModelo[0]) seleccionarUnico(btnsModelo, btnsModelo[0]);
+      if (btnsColor[0]) seleccionarUnico(btnsColor, btnsColor[0]);
+      if (btnsAcabado[0]) seleccionarUnico(btnsAcabado, btnsAcabado[0]);
+      if (btnsGolpeador[0]) seleccionarUnico(btnsGolpeador, btnsGolpeador[0]);
+      actualizarConfigurador();
+    });
+  }
+
+  actualizarConfigurador();
 </script>
