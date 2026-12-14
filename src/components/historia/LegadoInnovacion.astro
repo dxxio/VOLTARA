@@ -3,40 +3,44 @@ interface Props {
   id?: string;
 }
 
-const { id = 'legado-innovacion' } = Astro.props;
+const { id = "legado-innovacion" } = Astro.props;
 
 const hitos = [
   {
-    ano: '1946',
-    titulo: 'El Taller de Reparaciones de Leo Fender',
-    descripcion: 'En Fullerton, California, Leo comenzó reparando radios y amplificadores. Su convicción: inventar instrumentos resistentes, modulares y de amplificación pura que aguantaran noches enteras en la carretera.',
-    foto: '/imagenes/historia-taller.jpg',
-    nombreArchivo: 'historia-taller.jpg',
-    tag: 'ORIGEN DE TALLER',
+    ano: "1946",
+    titulo: "El Taller de Reparaciones de Leo Fender",
+    descripcion:
+      "En Fullerton, California, Leo comenzó reparando radios y amplificadores. Su convicción: inventar instrumentos resistentes, modulares y de amplificación pura que aguantaran noches enteras en la carretera.",
+    foto: "/imagenes/historia-taller.jpg",
+    nombreArchivo: "historia-taller.jpg",
+    tag: "ORIGEN DE TALLER",
   },
   {
-    ano: '1951',
-    titulo: 'Revolución: Telecaster y Precision Bass',
-    descripcion: 'Se presenta la primera guitarra eléctrica de cuerpo macizo producida en serie y el primer bajo eléctrico funcional de la historia. Nace la sección rítmica moderna del rock.',
-    foto: '/imagenes/telecaster.jpg',
-    nombreArchivo: 'telecaster.jpg',
-    tag: 'EL TWANG ELÉCTRICO',
+    ano: "1951",
+    titulo: "Revolución: Telecaster y Precision Bass",
+    descripcion:
+      "Se presenta la primera guitarra eléctrica de cuerpo macizo producida en serie y el primer bajo eléctrico funcional de la historia. Nace la sección rítmica moderna del rock.",
+    foto: "/imagenes/telecaster.jpg",
+    nombreArchivo: "telecaster.jpg",
+    tag: "EL TWANG ELÉCTRICO",
   },
   {
-    ano: '1954',
-    titulo: 'Nacimiento de la Stratocaster®',
-    descripcion: 'Cuerpo con rebajes anatómicos, trémolo sincronizado patentado y tres pastillas que definieron la expresividad de Mark Knopfler, Jimi Hendrix, Stevie Ray Vaughan y Eric Clapton.',
-    foto: '/imagenes/stratocaster.jpg',
-    nombreArchivo: 'stratocaster.jpg',
-    tag: 'DISEÑO INMORTAL',
+    ano: "1954",
+    titulo: "Nacimiento de la Stratocaster®",
+    descripcion:
+      "Cuerpo con rebajes anatómicos, trémolo sincronizado patentado y tres pastillas que definieron la expresividad de Mark Knopfler, Jimi Hendrix, Stevie Ray Vaughan y Eric Clapton.",
+    foto: "/imagenes/stratocaster.jpg",
+    nombreArchivo: "stratocaster.jpg",
+    tag: "DISEÑO INMORTAL",
   },
   {
-    ano: '1959',
-    titulo: 'La Era Dorada y los Grandes Escenarios',
-    descripcion: 'Los amplificadores tweed y las guitarras Fender dominan el blues, el surf rock y los estadios de todo el mundo. La voz predilecta de bandas legendarias como Bon Jovi y Pink Floyd.',
-    foto: '/imagenes/historia-concierto.jpg',
-    nombreArchivo: 'historia-concierto.jpg',
-    tag: 'POTENCIA EN VIVO',
+    ano: "1959",
+    titulo: "La Era Dorada y los Grandes Escenarios",
+    descripcion:
+      "Los amplificadores tweed y las guitarras Fender dominan el blues, el surf rock y los estadios de todo el mundo. La voz predilecta de bandas legendarias como Bon Jovi y Pink Floyd.",
+    foto: "/imagenes/historia-concierto.jpg",
+    nombreArchivo: "historia-concierto.jpg",
+    tag: "POTENCIA EN VIVO",
   },
 ];
 ---
@@ -47,7 +51,8 @@ const hitos = [
       <span class="pildora-roja-fender">HERENCIA Y CRONOLOGÍA</span>
       <h1 class="titulo-historia">Historia y Evolución del Tono</h1>
       <p class="bajada-historia">
-        Sigue el camino vertical que transformó un humilde taller de electrónica en la marca más influyente de la música popular.
+        Sigue el camino vertical que transformó un humilde taller de electrónica en la marca más
+        influyente de la música popular.
       </p>
     </header>
 
@@ -55,19 +60,16 @@ const hitos = [
     <div class="linea-tiempo-vertical">
       {
         hitos.map((h, i) => (
-          <div class={`nodo-vertical ${i % 2 === 0 ? 'lado-izq' : 'lado-der'}`}>
-            <!-- Círculo del Año en la Línea Central -->
+          <div class={`nodo-vertical ${i % 2 === 0 ? "lado-izq" : "lado-der"}`}>
             <div class="nodo-circulo">
               <span class="ano-txt">{h.ano}</span>
             </div>
 
-            <!-- Tarjeta con Bordes Redondeados y Ranura de Foto -->
             <article class="tarjeta-hito-curva">
               <span class="pildora-tag">{h.tag}</span>
               <h2 class="titulo-hito">{h.titulo}</h2>
               <p class="desc-hito">{h.descripcion}</p>
 
-              <!-- Ranura de Foto Lista para Cargar -->
               <div class="marco-foto-hito">
                 <img
                   src={h.foto}
@@ -103,7 +105,7 @@ const hitos = [
     width: 100%;
     background-color: var(--c-fondo);
     padding: 5rem 0 6rem 0;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
 
   .contenedor {
@@ -154,13 +156,18 @@ const hitos = [
   }
 
   .linea-tiempo-vertical::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     bottom: 0;
     left: 50%;
     width: 3px;
-    background: linear-gradient(180deg, var(--c-rojo-fender) 0%, var(--c-borde-madera) 50%, var(--c-rojo-fender) 100%);
+    background: linear-gradient(
+      180deg,
+      var(--c-rojo-fender) 0%,
+      var(--c-borde-madera) 50%,
+      var(--c-rojo-fender) 100%
+    );
     transform: translateX(-50%);
     border-radius: 3px;
   }
@@ -194,7 +201,7 @@ const hitos = [
   .ano-txt {
     font-size: 0.85rem;
     font-weight: 900;
-    color: #FFFFFF;
+    color: #ffffff;
     letter-spacing: 0.05em;
   }
 
@@ -262,7 +269,7 @@ const hitos = [
   .respaldo-foto-hito {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, #2C1A14 0%, #150F0D 100%);
+    background: radial-gradient(circle at center, #2c1a14 0%, #150f0d 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -284,7 +291,7 @@ const hitos = [
   /* Cierre */
   .cierre-curvo {
     margin-top: 5rem;
-    background: radial-gradient(circle at center, #2A1711 0%, var(--c-superficie) 100%);
+    background: radial-gradient(circle at center, #2a1711 0%, var(--c-superficie) 100%);
     border: 1px solid var(--c-rojo-fender);
     border-radius: var(--radio-suave);
     padding: 3.5rem 2rem;
@@ -311,7 +318,7 @@ const hitos = [
     padding: 0.95rem 2.25rem;
     border-radius: var(--radio-pildora);
     background-color: var(--c-rojo-fender);
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 0.82rem;
     font-weight: 800;
     letter-spacing: 0.08em;

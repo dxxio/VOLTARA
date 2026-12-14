@@ -41,6 +41,7 @@ const imagenOG = new URL("/og.jpg", Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>{titulo}</title>
+    <link rel="canonical" href={urlPagina} />
   </head>
   <body>
     <Encabezado />

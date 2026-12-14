@@ -3,41 +3,44 @@ interface Props {
   id?: string;
 }
 
-const { id = 'catalogo-instrumentos' } = Astro.props;
+const { id = "catalogo-instrumentos" } = Astro.props;
 
 const productos = [
   {
-    tipo: 'guitarra',
-    nombre: 'Player Stratocaster®',
-    serie: 'PLAYER SERIES II',
-    precio: '$799.99',
-    foto: '/imagenes/stratocaster.jpg',
-    descripcion: 'Tres pastillas Player Series Alnico 5, mástil moderno en "C" con 22 trastes medium jumbo.',
-    acabado: 'Sunburst 3 Colores',
-    pastillas: 'SSS Alnico 5',
-    tag: 'MÁS VENDIDA',
+    tipo: "guitarra",
+    nombre: "Player Stratocaster®",
+    serie: "PLAYER SERIES II",
+    precio: "$799.99",
+    foto: "/imagenes/stratocaster.jpg",
+    descripcion:
+      'Tres pastillas Player Series Alnico 5, mástil moderno en "C" con 22 trastes medium jumbo.',
+    acabado: "Sunburst 3 Colores",
+    pastillas: "SSS Alnico 5",
+    tag: "MÁS VENDIDA",
   },
   {
-    tipo: 'guitarra',
-    nombre: 'Player Telecaster®',
-    serie: 'PLAYER SERIES II',
-    precio: '$799.99',
-    foto: '/imagenes/telecaster.jpg',
-    descripcion: 'Twang cortante clásico, puente con 6 silletas de acero en bloque para máxima estabilidad.',
-    acabado: 'Butterscotch Blonde',
-    pastillas: 'SS Vintage Tele',
-    tag: 'ORIGINAL 1951',
+    tipo: "guitarra",
+    nombre: "Player Telecaster®",
+    serie: "PLAYER SERIES II",
+    precio: "$799.99",
+    foto: "/imagenes/telecaster.jpg",
+    descripcion:
+      "Twang cortante clásico, puente con 6 silletas de acero en bloque para máxima estabilidad.",
+    acabado: "Butterscotch Blonde",
+    pastillas: "SS Vintage Tele",
+    tag: "ORIGINAL 1951",
   },
   {
-    tipo: 'bajo',
-    nombre: 'Player Precision Bass®',
-    serie: 'PLAYER SERIES II',
-    precio: '$849.99',
-    foto: '/imagenes/precision-bass.jpg',
-    descripcion: 'La base del rock: pastilla dividida con graves contundentes y pegada instantánea.',
-    acabado: 'Onyx Black',
-    pastillas: 'Split Single-Coil',
-    tag: 'ESTÁNDAR MUNDIAL',
+    tipo: "bajo",
+    nombre: "Player Precision Bass®",
+    serie: "PLAYER SERIES II",
+    precio: "$849.99",
+    foto: "/imagenes/precision-bass.jpg",
+    descripcion:
+      "La base del rock: pastilla dividida con graves contundentes y pegada instantánea.",
+    acabado: "Onyx Black",
+    pastillas: "Split Single-Coil",
+    tag: "ESTÁNDAR MUNDIAL",
   },
 ];
 ---
@@ -67,14 +70,8 @@ const productos = [
               <span class="precio-prod">{prod.precio}</span>
             </div>
 
-            <!-- Marco de la foto limpio y directo -->
             <div class="marco-foto-producto">
-              <img
-                src={prod.foto}
-                alt={prod.nombre}
-                class="foto-directa-guit"
-                loading="lazy"
-              />
+              <img src={prod.foto} alt={prod.nombre} class="foto-directa-guit" loading="lazy" />
             </div>
 
             <div class="cuerpo-tarjeta">
@@ -110,9 +107,9 @@ const productos = [
 <style>
   .seccion-catalogo-curva {
     width: 100%;
-    background-color: #0F0B09;
+    background-color: #0f0b09;
     padding: 5rem 0 6rem 0;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
 
   .contenedor {
@@ -131,9 +128,9 @@ const productos = [
     display: inline-block;
     padding: 0.45rem 1.15rem;
     border-radius: 9999px;
-    background-color: #1A130F;
-    border: 1px solid #E11D1D;
-    color: #E11D1D;
+    background-color: #1a130f;
+    border: 1px solid #e11d1d;
+    color: #e11d1d;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -143,13 +140,13 @@ const productos = [
   .titulo-cat {
     font-size: clamp(2.2rem, 4vw, 3.2rem);
     font-weight: 900;
-    color: #F5EADB;
+    color: #f5eadb;
     margin-bottom: 1rem;
   }
 
   .bajada-cat {
     font-size: 1.05rem;
-    color: #BFA997;
+    color: #bfa997;
     line-height: 1.6;
     margin-bottom: 2rem;
   }
@@ -164,9 +161,9 @@ const productos = [
   .btn-filtro-pildora {
     padding: 0.7rem 1.4rem;
     border-radius: 9999px;
-    background-color: #1A130F;
+    background-color: #1a130f;
     border: 1px solid #453023;
-    color: #F5EADB;
+    color: #f5eadb;
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -176,9 +173,9 @@ const productos = [
 
   .btn-filtro-pildora:hover,
   .btn-filtro-pildora.activo {
-    background-color: #E11D1D;
-    border-color: #E11D1D;
-    color: #FFFFFF;
+    background-color: #e11d1d;
+    border-color: #e11d1d;
+    color: #ffffff;
     box-shadow: 0 4px 15px rgba(225, 29, 29, 0.4);
   }
 
@@ -189,7 +186,7 @@ const productos = [
   }
 
   .tarjeta-prod-redonda {
-    background-color: #1A130F;
+    background-color: #1a130f;
     border: 1px solid #453023;
     border-radius: 20px;
     padding: 1.5rem;
@@ -202,7 +199,7 @@ const productos = [
 
   .tarjeta-prod-redonda:hover {
     transform: translateY(-5px);
-    border-color: #E11D1D;
+    border-color: #e11d1d;
     box-shadow: 0 14px 35px rgba(225, 29, 29, 0.25);
   }
 
@@ -218,14 +215,14 @@ const productos = [
     font-weight: 800;
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
-    background-color: #E11D1D;
-    color: #FFFFFF;
+    background-color: #e11d1d;
+    color: #ffffff;
   }
 
   .precio-prod {
     font-size: 1.2rem;
     font-weight: 900;
-    color: #F5EADB;
+    color: #f5eadb;
   }
 
   .marco-foto-producto {
@@ -234,7 +231,7 @@ const productos = [
     height: 210px;
     border-radius: 14px;
     overflow: hidden;
-    background-color: #0F0B09;
+    background-color: #0f0b09;
     border: 1px solid #453023;
     margin-bottom: 1.25rem;
   }
@@ -256,7 +253,7 @@ const productos = [
   .serie-txt {
     font-size: 0.72rem;
     font-weight: 800;
-    color: #C27E38;
+    color: #c27e38;
     letter-spacing: 0.08em;
     display: block;
     margin-bottom: 0.35rem;
@@ -265,19 +262,19 @@ const productos = [
   .nombre-guit {
     font-size: 1.3rem;
     font-weight: 900;
-    color: #F5EADB;
+    color: #f5eadb;
     margin-bottom: 0.5rem;
   }
 
   .desc-guit {
     font-size: 0.88rem;
-    color: #BFA997;
+    color: #bfa997;
     line-height: 1.5;
     margin-bottom: 1.25rem;
   }
 
   .specs-pildora-caja {
-    background-color: #0F0B09;
+    background-color: #0f0b09;
     border: 1px solid #453023;
     border-radius: 12px;
     padding: 0.75rem 1rem;
@@ -294,11 +291,11 @@ const productos = [
   }
 
   .spec-fila span {
-    color: #BFA997;
+    color: #bfa997;
   }
 
   .spec-fila strong {
-    color: #F5EADB;
+    color: #f5eadb;
   }
 
   .btn-rojo-pildora-accion {
@@ -309,16 +306,18 @@ const productos = [
     width: 100%;
     padding: 0.85rem 1.25rem;
     border-radius: 9999px;
-    background-color: #E11D1D;
-    color: #FFFFFF;
+    background-color: #e11d1d;
+    color: #ffffff;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .btn-rojo-pildora-accion:hover {
-    background-color: #B30808;
+    background-color: #b30808;
     transform: translateY(-2px);
   }
 
@@ -330,21 +329,21 @@ const productos = [
 </style>
 
 <script>
-  const botones = document.querySelectorAll('.btn-filtro-pildora');
-  const cards = document.querySelectorAll('.tarjeta-prod-redonda');
+  const botones = document.querySelectorAll(".btn-filtro-pildora");
+  const cards = document.querySelectorAll(".tarjeta-prod-redonda");
 
   botones.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      botones.forEach((b) => b.classList.remove('activo'));
-      btn.classList.add('activo');
-      const f = btn.getAttribute('data-filtro');
+    btn.addEventListener("click", () => {
+      botones.forEach((b) => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      const f = btn.getAttribute("data-filtro");
 
       cards.forEach((c) => {
-        const cat = c.getAttribute('data-cat');
-        if (f === 'todos' || cat === f) {
-          (c as HTMLElement).style.display = 'flex';
+        const cat = c.getAttribute("data-cat");
+        if (f === "todos" || cat === f) {
+          (c as HTMLElement).style.display = "flex";
         } else {
-          (c as HTMLElement).style.display = 'none';
+          (c as HTMLElement).style.display = "none";
         }
       });
     });

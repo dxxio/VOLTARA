@@ -3,62 +3,62 @@ interface Props {
   id?: string;
 }
 
-const { id = 'artistas-leyendas' } = Astro.props;
+const { id = "artistas-leyendas" } = Astro.props;
 
 const artistas = [
   {
-    nombre: 'Mark Knopfler',
-    banda: 'Dire Straits',
-    instrumento: '1961 Stratocaster® Fiesta Red',
-    foto: '/imagenes/artistas/mark-knopfler.jpg',
-    categoria: 'leyenda',
-    tonoTag: 'Fingerstyle Master',
-    cita: 'Tocar con los dedos me da un control directo de la dinámica que ninguna púa puede igualar.',
+    nombre: "Mark Knopfler",
+    banda: "Dire Straits",
+    instrumento: "1961 Stratocaster® Fiesta Red",
+    foto: "/imagenes/artistas/mark-knopfler.jpg",
+    categoria: "leyenda",
+    tonoTag: "Fingerstyle Master",
+    cita: "Tocar con los dedos me da un control directo de la dinámica que ninguna púa puede igualar.",
   },
   {
-    nombre: 'Jon Bon Jovi & Richie Sambora',
-    banda: 'Bon Jovi',
-    instrumento: 'Custom Stratocasters & Telecasters',
-    foto: '/imagenes/artistas/bon-jovi.jpg',
-    categoria: 'leyenda',
-    tonoTag: 'Arena Rock Tone',
-    cita: 'Una guitarra Fender tiene que aguantar 100 shows seguidos sin perder una sola gota de tono.',
+    nombre: "Jon Bon Jovi & Richie Sambora",
+    banda: "Bon Jovi",
+    instrumento: "Custom Stratocasters & Telecasters",
+    foto: "/imagenes/artistas/bon-jovi.jpg",
+    categoria: "leyenda",
+    tonoTag: "Arena Rock Tone",
+    cita: "Una guitarra Fender tiene que aguantar 100 shows seguidos sin perder una sola gota de tono.",
   },
   {
-    nombre: 'David Gilmour',
-    banda: 'Pink Floyd',
-    instrumento: 'The Black Strat®',
-    foto: '/imagenes/artistas/david-gilmour.jpg',
-    categoria: 'leyenda',
-    tonoTag: 'Sustain Infinito',
-    cita: 'Mis dedos son los que hacen el sonido; la Stratocaster simplemente no se interpone en el camino.',
+    nombre: "David Gilmour",
+    banda: "Pink Floyd",
+    instrumento: "The Black Strat®",
+    foto: "/imagenes/artistas/david-gilmour.jpg",
+    categoria: "leyenda",
+    tonoTag: "Sustain Infinito",
+    cita: "Mis dedos son los que hacen el sonido; la Stratocaster simplemente no se interpone en el camino.",
   },
   {
-    nombre: 'Jimi Hendrix',
-    banda: 'The Experience',
-    instrumento: '1968 Stratocaster® Olympic White',
-    foto: '/imagenes/artistas/jimi-hendrix.jpg',
-    categoria: 'leyenda',
-    tonoTag: 'Psicodelia Eléctrica',
-    cita: 'A veces quiero quemar mi guitarra porque la música que tengo dentro me quema a mí.',
+    nombre: "Jimi Hendrix",
+    banda: "The Experience",
+    instrumento: "1968 Stratocaster® Olympic White",
+    foto: "/imagenes/artistas/jimi-hendrix.jpg",
+    categoria: "leyenda",
+    tonoTag: "Psicodelia Eléctrica",
+    cita: "A veces quiero quemar mi guitarra porque la música que tengo dentro me quema a mí.",
   },
   {
-    nombre: 'Stevie Ray Vaughan',
-    banda: 'Double Trouble',
+    nombre: "Stevie Ray Vaughan",
+    banda: "Double Trouble",
     instrumento: 'Stratocaster® "Number One" 1963',
-    foto: '/imagenes/artistas/stevie-ray-vaughan.jpg',
-    categoria: 'leyenda',
-    tonoTag: 'Texas Blues',
-    cita: 'Si no pones todo tu corazón en cada nota que tocas, mejor no toques nada.',
+    foto: "/imagenes/artistas/stevie-ray-vaughan.jpg",
+    categoria: "leyenda",
+    tonoTag: "Texas Blues",
+    cita: "Si no pones todo tu corazón en cada nota que tocas, mejor no toques nada.",
   },
   {
-    nombre: 'Eric Clapton',
-    banda: 'Slowhand',
+    nombre: "Eric Clapton",
+    banda: "Slowhand",
     instrumento: 'Stratocaster® "Blackie"',
-    foto: '/imagenes/artistas/eric-clapton.jpg',
-    categoria: 'signature',
-    tonoTag: 'Slowhand Blues',
-    cita: 'La Stratocaster es la herramienta más versátil que jamás haya caído en mis manos.',
+    foto: "/imagenes/artistas/eric-clapton.jpg",
+    categoria: "signature",
+    tonoTag: "Slowhand Blues",
+    cita: "La Stratocaster es la herramienta más versátil que jamás haya caído en mis manos.",
   },
 ];
 ---
@@ -69,7 +69,8 @@ const artistas = [
       <span class="pildora-roja-borde">COMUNIDAD &bull; FENDER FAMILY</span>
       <h1 class="titulo-artistas">Artistas de la Familia Fender</h1>
       <p class="bajada-artistas">
-        De las notas punteadas de Mark Knopfler a los estadios llenos de Bon Jovi: leyendas que encontraron su voz en Fender.
+        De las notas punteadas de Mark Knopfler a los estadios llenos de Bon Jovi: leyendas que
+        encontraron su voz en Fender.
       </p>
 
       <div class="tabs-artistas-pildora">
@@ -83,14 +84,8 @@ const artistas = [
       {
         artistas.map((art) => (
           <article class="tarjeta-art-redonda" data-cat={art.categoria}>
-            <!-- Marco de Fotografía sin ninguna capa que lo tape -->
             <div class="marco-foto-curvo">
-              <img
-                src={art.foto}
-                alt={art.nombre}
-                class="foto-directa"
-                loading="lazy"
-              />
+              <img src={art.foto} alt={art.nombre} class="foto-directa" loading="lazy" />
               <span class="pildora-tono-roja">{art.tonoTag}</span>
             </div>
 
@@ -99,9 +94,7 @@ const artistas = [
               <h2 class="nombre-artista">{art.nombre}</h2>
               <p class="instrumento-tag">{art.instrumento}</p>
 
-              <blockquote class="cita-pildora-caja">
-                "{art.cita}"
-              </blockquote>
+              <blockquote class="cita-pildora-caja">"{art.cita}"</blockquote>
             </div>
 
             <div class="pie-art">
@@ -120,9 +113,9 @@ const artistas = [
 <style>
   .seccion-artistas-redonda {
     width: 100%;
-    background-color: #0F0B09;
+    background-color: #0f0b09;
     padding: 5rem 0 6rem 0;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
 
   .contenedor {
@@ -141,9 +134,9 @@ const artistas = [
     display: inline-block;
     padding: 0.45rem 1.15rem;
     border-radius: 9999px;
-    background-color: #1A130F;
-    border: 1px solid #E11D1D;
-    color: #E11D1D;
+    background-color: #1a130f;
+    border: 1px solid #e11d1d;
+    color: #e11d1d;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -153,13 +146,13 @@ const artistas = [
   .titulo-artistas {
     font-size: clamp(2.2rem, 4vw, 3.2rem);
     font-weight: 900;
-    color: #F5EADB;
+    color: #f5eadb;
     margin-bottom: 1rem;
   }
 
   .bajada-artistas {
     font-size: 1.05rem;
-    color: #BFA997;
+    color: #bfa997;
     line-height: 1.6;
     margin-bottom: 2rem;
   }
@@ -174,9 +167,9 @@ const artistas = [
   .tab-btn {
     padding: 0.7rem 1.4rem;
     border-radius: 9999px;
-    background-color: #1A130F;
+    background-color: #1a130f;
     border: 1px solid #453023;
-    color: #F5EADB;
+    color: #f5eadb;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -186,9 +179,9 @@ const artistas = [
 
   .tab-btn:hover,
   .tab-btn.activo {
-    background-color: #E11D1D;
-    border-color: #E11D1D;
-    color: #FFFFFF;
+    background-color: #e11d1d;
+    border-color: #e11d1d;
+    color: #ffffff;
     box-shadow: 0 4px 15px rgba(225, 29, 29, 0.4);
   }
 
@@ -199,7 +192,7 @@ const artistas = [
   }
 
   .tarjeta-art-redonda {
-    background-color: #1A130F;
+    background-color: #1a130f;
     border: 1px solid #453023;
     border-radius: 20px;
     overflow: hidden;
@@ -212,7 +205,7 @@ const artistas = [
 
   .tarjeta-art-redonda:hover {
     transform: translateY(-5px);
-    border-color: #E11D1D;
+    border-color: #e11d1d;
     box-shadow: 0 14px 35px rgba(225, 29, 29, 0.25);
   }
 
@@ -221,7 +214,7 @@ const artistas = [
     position: relative;
     width: 100%;
     height: 250px;
-    background-color: #241A14;
+    background-color: #241a14;
     border-bottom: 1px solid #453023;
     overflow: hidden;
   }
@@ -247,8 +240,8 @@ const artistas = [
     z-index: 3;
     font-size: 0.68rem;
     font-weight: 800;
-    color: #FFFFFF;
-    background-color: #E11D1D;
+    color: #ffffff;
+    background-color: #e11d1d;
     padding: 0.3rem 0.75rem;
     border-radius: 9999px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
@@ -261,7 +254,7 @@ const artistas = [
   .banda-tag {
     font-size: 0.72rem;
     font-weight: 800;
-    color: #C27E38;
+    color: #c27e38;
     text-transform: uppercase;
     display: block;
     margin-bottom: 0.35rem;
@@ -270,25 +263,25 @@ const artistas = [
   .nombre-artista {
     font-size: 1.4rem;
     font-weight: 900;
-    color: #F5EADB;
+    color: #f5eadb;
     margin-bottom: 0.35rem;
   }
 
   .instrumento-tag {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #BFA997;
+    color: #bfa997;
     margin-bottom: 1.25rem;
   }
 
   .cita-pildora-caja {
-    background-color: #0F0B09;
-    border-left: 3px solid #E11D1D;
+    background-color: #0f0b09;
+    border-left: 3px solid #e11d1d;
     padding: 0.85rem 1rem;
     border-radius: 0 12px 12px 0;
     font-size: 0.82rem;
     font-style: italic;
-    color: #F5EADB;
+    color: #f5eadb;
     line-height: 1.5;
   }
 
@@ -304,12 +297,12 @@ const artistas = [
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #F5EADB;
+    color: #f5eadb;
     transition: color 0.2s ease;
   }
 
   .btn-gear-rojo:hover {
-    color: #E11D1D;
+    color: #e11d1d;
   }
 
   @media (max-width: 950px) {
@@ -326,23 +319,23 @@ const artistas = [
 </style>
 
 <script>
-  const botones = document.querySelectorAll('.tab-btn');
-  const cards = document.querySelectorAll('.tarjeta-art-redonda');
+  const botones = document.querySelectorAll(".tab-btn");
+  const cards = document.querySelectorAll(".tarjeta-art-redonda");
 
   botones.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      botones.forEach((b) => b.classList.remove('activo'));
-      btn.classList.add('activo');
-      const f = btn.getAttribute('data-filtro');
+    btn.addEventListener("click", () => {
+      botones.forEach((b) => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      const f = btn.getAttribute("data-filtro");
 
       cards.forEach((c) => {
-        const cat = c.getAttribute('data-cat');
-        if (f === 'todos' || cat === f) {
-          (c as HTMLElement).style.display = 'flex';
+        const cat = c.getAttribute("data-cat");
+        if (f === "todos" || cat === f) {
+          (c as HTMLElement).style.display = "flex";
         } else {
-          (c as HTMLElement).style.display = 'none';
+          (c as HTMLElement).style.display = "none";
         }
       });
     });
   });
-</script>   
+</script>

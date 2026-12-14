@@ -3,32 +3,32 @@ interface Props {
   id?: string;
 }
 
-const { id = 'tarjetas-catalogo' } = Astro.props;
+const { id = "tarjetas-catalogo" } = Astro.props;
 
 const productos = [
   {
-    nombre: 'PLAYER TELECASTER®',
-    tipo: 'Electric Guitar',
-    precio: '$799.99',
-    foto: '/imagenes/telecaster.jpg',
-    tono: 'Ataque Cortante',
-    acabado: 'Butterscotch Blonde',
+    nombre: "PLAYER TELECASTER®",
+    tipo: "Electric Guitar",
+    precio: "$799.99",
+    foto: "/imagenes/telecaster.jpg",
+    tono: "Ataque Cortante",
+    acabado: "Butterscotch Blonde",
   },
   {
-    nombre: 'PLAYER STRATOCASTER®',
-    tipo: 'Electric Guitar',
-    precio: '$799.99',
-    foto: '/imagenes/stratocaster.jpg',
-    tono: 'Crunch & Campana',
-    acabado: 'Sunburst & Candy Apple',
+    nombre: "PLAYER STRATOCASTER®",
+    tipo: "Electric Guitar",
+    precio: "$799.99",
+    foto: "/imagenes/stratocaster.jpg",
+    tono: "Crunch & Campana",
+    acabado: "Sunburst & Candy Apple",
   },
   {
-    nombre: 'PLAYER PRECISION BASS®',
-    tipo: 'Electric Bass',
-    precio: '$849.99',
-    foto: '/imagenes/precision-bass.jpg',
-    tono: 'Graves Sísmicos',
-    acabado: 'Onyx Black',
+    nombre: "PLAYER PRECISION BASS®",
+    tipo: "Electric Bass",
+    precio: "$849.99",
+    foto: "/imagenes/precision-bass.jpg",
+    tono: "Graves Sísmicos",
+    acabado: "Onyx Black",
   },
 ];
 ---
@@ -47,14 +47,8 @@ const productos = [
       {
         productos.map((prod) => (
           <article class="tarjeta-curva">
-            <!-- Marco de la foto limpio y directo -->
             <div class="marco-foto-producto">
-              <img
-                src={prod.foto}
-                alt={prod.nombre}
-                class="foto-directa-guit"
-                loading="lazy"
-              />
+              <img src={prod.foto} alt={prod.nombre} class="foto-directa-guit" loading="lazy" />
               <span class="tag-tono-pildora">{prod.tono}</span>
             </div>
 
@@ -64,7 +58,9 @@ const productos = [
                 <span class="precio-txt">{prod.precio}</span>
               </div>
               <h3 class="nombre-guit">{prod.nombre}</h3>
-              <p class="acabado-txt">Acabado: <strong>{prod.acabado}</strong></p>
+              <p class="acabado-txt">
+                Acabado: <strong>{prod.acabado}</strong>
+              </p>
             </div>
 
             <div class="pie-tarjeta">
@@ -86,7 +82,7 @@ const productos = [
     background-color: var(--c-fondo);
     padding: 5rem 0;
     border-bottom: 1px solid var(--c-borde-madera);
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
 
   .contenedor {
@@ -157,7 +153,7 @@ const productos = [
     height: 220px;
     border-radius: 14px;
     overflow: hidden;
-    background-color: #0F0B09;
+    background-color: #0f0b09;
     border: 1px solid #453023;
     margin-bottom: 1.25rem;
   }
@@ -183,7 +179,7 @@ const productos = [
     z-index: 3;
     font-size: 0.68rem;
     font-weight: 800;
-    color: #FFFFFF;
+    color: #ffffff;
     background-color: rgba(15, 11, 9, 0.85);
     backdrop-filter: blur(4px);
     border: 1px solid #453023;
@@ -244,11 +240,13 @@ const productos = [
     padding: 0.85rem 1rem;
     border-radius: var(--radio-pildora);
     background-color: var(--c-rojo-fender);
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .btn-rojo-accion:hover {
