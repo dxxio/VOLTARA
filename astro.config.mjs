@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
 
-Sitemap Update
+//Sitemap Update
 
 // https://astro.build/config
 export default defineConfig({
