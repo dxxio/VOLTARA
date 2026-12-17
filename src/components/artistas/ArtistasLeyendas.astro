@@ -74,9 +74,9 @@ const artistas = [
       </p>
 
       <div class="tabs-artistas-pildora">
-        <button class="tab-btn activo" data-filtro="todos">TODOS LOS ARTISTAS</button>
-        <button class="tab-btn" data-filtro="leyenda">LEYENDAS DEL ROCK</button>
-        <button class="tab-btn" data-filtro="signature">EDICIONES SIGNATURE</button>
+        <button type="button" class="tab-btn activo" data-filtro="todos">TODOS LOS ARTISTAS</button>
+        <button type="button" class="tab-btn" data-filtro="leyenda">LEYENDAS DEL ROCK</button>
+        <button type="button" class="tab-btn" data-filtro="signature">EDICIONES SIGNATURE</button>
       </div>
     </header>
 
@@ -84,6 +84,7 @@ const artistas = [
       {
         artistas.map((art) => (
           <article class="tarjeta-art-redonda" data-cat={art.categoria}>
+            {/* Marco de Fotografía sin ninguna capa que lo tape */}
             <div class="marco-foto-curvo">
               <img src={art.foto} alt={art.nombre} class="foto-directa" loading="lazy" />
               <span class="pildora-tono-roja">{art.tonoTag}</span>
@@ -319,21 +320,21 @@ const artistas = [
 </style>
 
 <script>
-  const botones = document.querySelectorAll(".tab-btn");
-  const cards = document.querySelectorAll(".tarjeta-art-redonda");
+  const botones = document.querySelectorAll<HTMLButtonElement>(".tab-btn");
+  const cards = document.querySelectorAll<HTMLElement>(".tarjeta-art-redonda");
 
   botones.forEach((btn) => {
     btn.addEventListener("click", () => {
       botones.forEach((b) => b.classList.remove("activo"));
       btn.classList.add("activo");
-      const f = btn.getAttribute("data-filtro");
+      const filtro = btn.getAttribute("data-filtro");
 
-      cards.forEach((c) => {
-        const cat = c.getAttribute("data-cat");
-        if (f === "todos" || cat === f) {
-          (c as HTMLElement).style.display = "flex";
+      cards.forEach((card) => {
+        const cat = card.getAttribute("data-cat");
+        if (filtro === "todos" || cat === filtro) {
+          card.style.display = "flex";
         } else {
-          (c as HTMLElement).style.display = "none";
+          card.style.display = "none";
         }
       });
     });
